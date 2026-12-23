@@ -94,6 +94,11 @@
   .details div{margin:2px 0}
   .details b{color:var(--bourbon)}
   .details a{font-weight:600}
+  .guest-label{margin:10px 0 6px;font-size:.9rem;font-weight:600;color:var(--bourbon)}
+  .guests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 4px}
+  .guest{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 6px;border-radius:12px;background:var(--bourbon);color:#fbeed6 !important;text-decoration:none;font-weight:600;font-size:.95rem;box-shadow:0 3px 8px rgba(42,26,18,.18);white-space:nowrap}
+  .guest:hover{background:var(--espresso)}
+  @media (max-width:400px){.guests{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){
     .throwback{grid-template-columns:minmax(0,1fr);text-align:center;margin-top:-20px}
     .throwback img{max-width:240px;margin:0 auto}
@@ -159,16 +164,17 @@
           <h4>Garrison Brothers Distillery Tour</h4>
           <p>Please arrive at the Host Stand by <strong>11:45 AM</strong>.</p>
           <div class="status">✓ Tickets already purchased for all 7 guests</div>
-          <p>No need to buy or book anything. It's one group admission ticket covering everyone, so anyone can pull it up at check-in.</p>
+          <p>No need to buy or book anything. Each guest has their own ticket and QR code. Tap your name below to open yours.</p>
+          <div class="guest-label">Tap your name for your ticket &amp; QR code:</div>
+          <div class="guests"><a class="guest" href="tickets/cortlin.html">🎟 Cortlin</a><a class="guest" href="tickets/casey.html">🎟 Casey</a><a class="guest" href="tickets/amanda.html">🎟 Amanda</a><a class="guest" href="tickets/ross.html">🎟 Ross</a><a class="guest" href="tickets/lauren.html">🎟 Lauren</a><a class="guest" href="tickets/sophia.html">🎟 Sophia</a><a class="guest" href="tickets/catelyn.html">🎟 Catelyn</a></div>
           <div class="addr">1827 Hye-Albert Rd, Hye, TX 78635</div>
           <div class="links">
             <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Garrison%20Brothers%20Distillery%2C%201827%20Hye-Albert%20Rd%2C%20Hye%2C%20TX%2078635" target="_blank" rel="noopener" aria-label="Open Garrison Brothers in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
-            <a class="btn solid" href="https://app.anyroad.com/tickets/VPD8mQXQPy" target="_blank" rel="noopener">🎟 Group tour ticket</a>
             <a class="btn" href="https://www.garrisonbros.com/" target="_blank" rel="noopener">Garrison Brothers website</a>
           </div>
         </li>
         <li>
-          <div class="time">3:00 PM – 6:00 PM</div>
+          <div class="time">2:00 PM – 6:00 PM</div>
           <h4>Ranch House at The Sanctuary</h4>
           <p>Check in, hang out with the roaming goats &amp; longhorns, and grill steaks, baked potatoes &amp; creamed spinach.</p>
           <div class="addr">116 Elizabeth Rd, Fredericksburg, TX 78624</div>
@@ -285,8 +291,10 @@
         </div>
         <p>Saturday: early lunch at the Whiskey Shack at 11:00 AM, then the distillery tour from 12:00–1:30 PM.</p>
         <div class="status">✓ Tour tickets already purchased for all 7 guests</div>
+        <div class="guest-label">Tap your name for your ticket &amp; QR code:</div>
+        <div class="guests"><a class="guest" href="tickets/cortlin.html">🎟 Cortlin</a><a class="guest" href="tickets/casey.html">🎟 Casey</a><a class="guest" href="tickets/amanda.html">🎟 Amanda</a><a class="guest" href="tickets/ross.html">🎟 Ross</a><a class="guest" href="tickets/lauren.html">🎟 Lauren</a><a class="guest" href="tickets/sophia.html">🎟 Sophia</a><a class="guest" href="tickets/catelyn.html">🎟 Catelyn</a></div>
         <div class="addr">1827 Hye-Albert Rd, Hye, TX 78635</div>
-        <div class="links"><a class="btn solid" href="https://app.anyroad.com/tickets/VPD8mQXQPy" target="_blank" rel="noopener">🎟 Group tour ticket</a><a class="btn" href="https://www.garrisonbros.com/" target="_blank" rel="noopener">garrisonbros.com</a></div>
+        <div class="links"><a class="btn" href="https://www.garrisonbros.com/" target="_blank" rel="noopener">garrisonbros.com</a></div>
       </div>
     </article>
 
@@ -301,7 +309,7 @@
           <h3>Ranch House at The Sanctuary</h3>
           <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Ranch%20House%20at%20The%20Sanctuary%2C%20116%20Elizabeth%20Rd%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Ranch House at The Sanctuary in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
         </div>
-        <p>Our home base for the weekend: check-in Saturday at 3:00 PM, steak dinner, goats &amp; longhorns, hot tub, and checkout Sunday at 11:00 AM.</p>
+        <p>Our home base for the weekend: check-in Saturday at 2:00 PM, steak dinner, goats &amp; longhorns, hot tub, and checkout Sunday at 11:00 AM.</p>
         <div class="addr">116 Elizabeth Rd, Fredericksburg, TX 78624</div>
         <div class="links"><a class="btn" href="https://www.airbnb.com/rooms/553596814672781798" target="_blank" rel="noopener">View the Ranch House listing</a></div>
       </div>
@@ -382,7 +390,7 @@
 (function(){
   var stops = [
     {n:1, name:"Garrison Brothers Distillery", when:"Saturday · Lunch 11:00 AM · Tour 12:00–1:30 PM", addr:"1827 Hye-Albert Rd, Hye, TX 78635", lat:30.217673, lng:-98.5680213, site:"https://www.garrisonbros.com/", q:"Garrison Brothers Distillery, 1827 Hye-Albert Rd, Hye, TX 78635"},
-    {n:2, name:"Ranch House at The Sanctuary", when:"Saturday 3:00 PM check-in · Sunday 11:00 AM checkout", addr:"116 Elizabeth Rd, Fredericksburg, TX 78624", lat:30.328939, lng:-98.824738, site:"https://www.airbnb.com/rooms/553596814672781798", q:"Ranch House at The Sanctuary, 116 Elizabeth Rd, Fredericksburg, TX 78624"},
+    {n:2, name:"Ranch House at The Sanctuary", when:"Saturday 2:00 PM check-in · Sunday 11:00 AM checkout", addr:"116 Elizabeth Rd, Fredericksburg, TX 78624", lat:30.328939, lng:-98.824738, site:"https://www.airbnb.com/rooms/553596814672781798", q:"Ranch House at The Sanctuary, 116 Elizabeth Rd, Fredericksburg, TX 78624"},
     {n:3, name:"Luckenbach Dancehall", when:"Saturday · Doors 6:00 PM · Wade Bowen 7:00–10:00 PM", addr:"412 Luckenbach Town Loop, Fredericksburg, TX 78624", lat:30.1789843, lng:-98.7561984, site:"https://www.luckenbachtexas.com/", q:"Luckenbach Dancehall, 412 Luckenbach Town Loop, Fredericksburg, TX 78624"},
     {n:4, name:"Arch Ray Resort", when:"Sunday · Lunch &amp; Flights 11:30 AM–1:30 PM", addr:"4160 E US Hwy 290, Fredericksburg, TX 78624", lat:30.2464457, lng:-98.8465507, site:"https://archrayresort.com/", q:"Arch Ray Resort, 4160 E US Hwy 290, Fredericksburg, TX 78624"},
     {n:5, name:"Fredericksburg Trade Days", when:"Sunday · 1:30–4:00 PM", addr:"355 Sunday Farms Ln, Fredericksburg, TX 78624", lat:30.219155912355, lng:-98.761445680544, site:"https://fbgtradedays.com/", q:"Fredericksburg Trade Days, 355 Sunday Farms Ln, Fredericksburg, TX 78624"}
