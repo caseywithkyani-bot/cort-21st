@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cort's 21st · Fredericksburg Weekend · Jan 16–17, 2027</title>
+<meta name="description" content="Cort's 21st birthday weekend in the Texas Hill Country: Garrison Brothers, the Ranch House at The Sanctuary, Luckenbach, Arch Ray Resort and Fredericksburg Trade Days.">
+<meta property="og:title" content="Cort's 21st · Fredericksburg Weekend">
+<meta property="og:image" content="images/cort-21st-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root{
+    --espresso:#2a1a12; --espresso-2:#3b2518; --bourbon:#5a341c;
+    --cream:#f7f0e4; --cream-2:#efe3d0; --limestone:#e6d8c3;
+    --gold:#c8922e; --gold-light:#e6b85c; --amber:#b5701f;
+    --ink:#2e211a; --muted:#6f5a4a; --card:#fffaf2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--amber)}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.15}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 18px}
+  /* HERO */
+  .hero{background:radial-gradient(ellipse at top, #4a2d1b 0%, var(--espresso) 70%);color:#fbeed6;text-align:center;padding:34px 0 40px}
+  .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:var(--gold-light);font-weight:600}
+  .hero h1{font-size:clamp(2.4rem,8vw,4.4rem);font-weight:800;margin:8px 0 4px;color:#f6d58a;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .hero .sub{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(1.05rem,3.4vw,1.45rem);color:#f3e2c4}
+  .hero-img{margin:22px auto 0;max-width:860px;border-radius:18px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  .pill{border:1px solid rgba(230,184,92,.55);border-radius:999px;padding:6px 14px;font-size:.9rem;color:#fbeed6;background:rgba(255,255,255,.05)}
+  .crew{margin:18px auto 0;max-width:640px;color:#f3e2c4;font-size:1rem}
+  .crew strong{color:#f6d58a}
+  /* THROWBACK */
+  .throwback{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--limestone);border-left:6px solid var(--gold);border-radius:16px;padding:20px;margin:-26px auto 0;position:relative;box-shadow:0 10px 30px rgba(42,26,18,.12)}
+  .throwback img{border-radius:12px;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(-2deg)}
+  .throwback h2{font-size:clamp(1.6rem,5vw,2.2rem);color:var(--bourbon)}
+  .throwback p{margin:8px 0 0;color:var(--muted)}
+  .tag{display:inline-block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:6px}
+  section{padding:44px 0 8px}
+  .sec-head{text-align:center;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(1.8rem,5.5vw,2.6rem);color:var(--espresso)}
+  .sec-head p{color:var(--muted);margin:8px auto 0;max-width:620px}
+  .rule{width:70px;height:3px;background:var(--gold);margin:12px auto 0;border-radius:2px}
+  /* ITINERARY */
+  .day{margin:0 0 28px}
+  .day-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--espresso);color:#f6d58a;padding:12px 18px;border-radius:12px;margin-bottom:14px}
+  .day-title h3{font-size:1.45rem}
+  .day-title span{color:#f3e2c4;font-size:.95rem}
+  .tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--limestone)}
+  .tl li{position:relative;background:var(--card);border:1px solid var(--limestone);border-radius:14px;padding:14px 16px;margin:0 0 12px 14px}
+  .tl li::before{content:"";position:absolute;left:-27px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--cream)}
+  .time{font-weight:700;color:var(--amber);font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
+  .tl h4{margin:2px 0 4px;font-size:1.15rem;font-family:'Playfair Display',Georgia,serif;color:var(--espresso)}
+  .tl p{margin:4px 0;color:var(--ink)}
+  .addr{color:var(--muted);font-size:.92rem}
+  .links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px;padding:7px 13px;border:1px solid var(--gold);color:var(--bourbon);background:#fff;max-width:100%}
+  .btn:hover{background:var(--cream-2)}
+  .btn.solid{background:var(--bourbon);border-color:var(--bourbon);color:#fbeed6}
+  .pin{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;flex:0 0 auto;box-shadow:0 3px 8px rgba(42,26,18,.25);text-decoration:none}
+  .pin:hover{background:var(--amber)}
+  .pin svg{width:22px;height:22px;display:block}
+  .pin.sm{width:36px;height:36px}
+  /* MAP */
+  #map{width:100%;height:460px;border-radius:16px;border:2px solid var(--gold);box-shadow:0 10px 30px rgba(42,26,18,.15);background:var(--cream-2);z-index:0}
+  .num-pin{background:var(--bourbon);color:#f6d58a;border:2px solid var(--gold-light);border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:34px;height:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.35);font-weight:700;font-family:'Inter',sans-serif}
+  .num-pin span{transform:rotate(45deg);font-size:15px}
+  .leaflet-popup-content{font-family:'Inter',sans-serif;font-size:.92rem;line-height:1.45;margin:12px 14px}
+  .leaflet-popup-content strong{font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;color:var(--espresso)}
+  .leaflet-popup-content .gmaps{display:inline-block;margin-top:6px;background:var(--bourbon);color:#fbeed6 !important;padding:6px 11px;border-radius:999px;text-decoration:none;font-weight:600}
+  .drives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .drive{background:var(--card);border:1px solid var(--limestone);border-radius:12px;padding:12px;text-align:center}
+  .drive b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;color:var(--amber)}
+  .drive span{font-size:.9rem;color:var(--muted)}
+  /* VENUES */
+  .venue{background:var(--card);border:1px solid var(--limestone);border-radius:18px;overflow:hidden;margin-bottom:24px;box-shadow:0 8px 24px rgba(42,26,18,.08)}
+  .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--limestone)}
+  .photos img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .vbody{padding:16px 18px 18px}
+  .vhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .vhead h3{font-size:1.5rem;color:var(--espresso)}
+  .vnum{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;font-size:.78rem;font-weight:700;padding:2px 9px;margin-bottom:6px;letter-spacing:.06em}
+  .vbody p{margin:6px 0;color:var(--ink)}
+  footer{margin-top:40px;background:var(--espresso);color:#d9c4a6;text-align:center;padding:26px 18px;font-size:.85rem}
+  footer .big{font-family:'Playfair Display',Georgia,serif;color:#f6d58a;font-size:1.4rem;margin-bottom:6px}
+  @media (max-width:640px){
+    .throwback{grid-template-columns:minmax(0,1fr);text-align:center;margin-top:-20px}
+    .throwback img{max-width:240px;margin:0 auto}
+    #map{height:380px}
+    .drives{grid-template-columns:minmax(0,1fr)}
+    .tl{padding-left:12px}
+    .tl li{margin-left:12px}
+    .tl li::before{left:-25px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Texas Hill Country<br>January 16–17, 2027</div>
+    <h1>Cort's 21st Birthday</h1>
+    <div class="sub">A Fredericksburg weekend to celebrate the big 2-1</div>
+    <div class="hero-img"><img src="images/cort-21st-hero.jpg" alt="Cort's 21st birthday celebration graphic in the Texas Hill Country" width="1152" height="864"></div>
+    <div class="hero-meta">
+      <span class="pill">🎂 Cort turns 21 on Jan 13</span>
+      <span class="pill">📅 Sat–Sun, Jan 16–17, 2027</span>
+      <span class="pill">📍 Fredericksburg, TX</span>
+    </div>
+    <p class="crew">Celebrating <strong>Cort</strong> turning 21 with <strong>Casey, Amanda, Ross, Lauren, Sophia,</strong> and <strong>Catelyn</strong>!</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="throwback">
+    <img src="images/cort-throwback-2014.jpg" alt="Cort at 8 years old in 2014, smiling in a neon green shirt" width="1014" height="1100" loading="lazy">
+    <div>
+      <div class="tag">Throwback · March 2014</div>
+      <h2>From 8 to 21</h2>
+      <p>Same curly hair, same big smile. Thirteen years later, that kid in the neon green shirt is turning 21, and we're celebrating Hill Country style. 🤠🥃🎸</p>
+    </div>
+  </div>
+
+  <!-- ITINERARY -->
+  <section id="itinerary">
+    <div class="sec-head">
+      <div class="tag">The Plan</div>
+      <h2>Weekend Itinerary</h2>
+      <div class="rule"></div>
+      <p>Tap the gold map pin next to any stop to open turn-by-turn directions in Google Maps.</p>
+    </div>
+
+    <div class="day">
+      <div class="day-title"><h3>Saturday, January 16</h3><span>Distillery · Ranch · Dancehall</span></div>
+      <ul class="tl">
+        <li>
+          <div class="time">11:00 AM</div>
+          <h4>Early Lunch at Garrison Brothers Whiskey Shack</h4>
+          <p>Kick off the weekend with lunch at the Whiskey Shack before the tour.</p>
+          <div class="addr">1827 Hye-Albert Rd, Hye, TX 78635</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Garrison%20Brothers%20Distillery%2C%201827%20Hye-Albert%20Rd%2C%20Hye%2C%20TX%2078635" target="_blank" rel="noopener" aria-label="Open Garrison Brothers in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://www.garrisonbros.com/" target="_blank" rel="noopener">Garrison Brothers website</a>
+          </div>
+        </li>
+        <li>
+          <div class="time">12:00 PM – 1:30 PM</div>
+          <h4>Garrison Brothers Distillery Tour</h4>
+          <p>The paid distillery tour. Please arrive at the Host Stand by <strong>11:45 AM</strong>.</p>
+          <div class="addr">1827 Hye-Albert Rd, Hye, TX 78635</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Garrison%20Brothers%20Distillery%2C%201827%20Hye-Albert%20Rd%2C%20Hye%2C%20TX%2078635" target="_blank" rel="noopener" aria-label="Open Garrison Brothers in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://www.garrisonbros.com/" target="_blank" rel="noopener">Garrison Brothers website</a>
+          </div>
+        </li>
+        <li>
+          <div class="time">3:00 PM – 6:00 PM</div>
+          <h4>Ranch House at The Sanctuary</h4>
+          <p>Check in, hang out with the roaming goats &amp; longhorns, and grill steaks, baked potatoes &amp; creamed spinach.</p>
+          <div class="addr">116 Elizabeth Rd, Fredericksburg, TX 78624</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Ranch%20House%20at%20The%20Sanctuary%2C%20116%20Elizabeth%20Rd%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Ranch House at The Sanctuary in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://www.airbnb.com/rooms/553596814672781798" target="_blank" rel="noopener">Ranch House listing</a>
+          </div>
+        </li>
+        <li>
+          <div class="time">6:00 PM Doors · 7:00 – 10:00 PM Show</div>
+          <h4>Wade Bowen Acoustic Concert at Luckenbach Dancehall</h4>
+          <p>Live Texas country under the oaks at historic Luckenbach. All ages.</p>
+          <div class="addr">412 Luckenbach Town Loop, Fredericksburg, TX 78624</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Luckenbach%20Dancehall%2C%20412%20Luckenbach%20Town%20Loop%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Luckenbach Dancehall in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://www.luckenbachtexas.com/" target="_blank" rel="noopener">Luckenbach website</a>
+            <a class="btn solid" href="https://tickets.holdmyticket.com/tickets/468515" target="_blank" rel="noopener">Concert tickets</a>
+          </div>
+        </li>
+        <li>
+          <div class="time">10:30 PM</div>
+          <h4>Back to the Ranch House</h4>
+          <p>Hot tub and late-night celebrating to close out Cort's big night.</p>
+          <div class="addr">116 Elizabeth Rd, Fredericksburg, TX 78624</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Ranch%20House%20at%20The%20Sanctuary%2C%20116%20Elizabeth%20Rd%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Ranch House at The Sanctuary in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://www.airbnb.com/rooms/553596814672781798" target="_blank" rel="noopener">Ranch House listing</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="day-title"><h3>Sunday, January 17</h3><span>Flights · Trade Days · Home</span></div>
+      <ul class="tl">
+        <li>
+          <div class="time">11:00 AM</div>
+          <h4>Checkout from Ranch House at The Sanctuary</h4>
+          <div class="addr">116 Elizabeth Rd, Fredericksburg, TX 78624</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Ranch%20House%20at%20The%20Sanctuary%2C%20116%20Elizabeth%20Rd%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Ranch House at The Sanctuary in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://www.airbnb.com/rooms/553596814672781798" target="_blank" rel="noopener">Ranch House listing</a>
+          </div>
+        </li>
+        <li>
+          <div class="time">11:30 AM – 1:30 PM</div>
+          <h4>Lunch &amp; Flights at Arch Ray Resort</h4>
+          <p>1894 Restaurant, Arch Ray Winery, Ogle Brewery &amp; Paul Bee Distillery, all under one roof on the Pedernales River.</p>
+          <div class="addr">4160 E US Hwy 290, Fredericksburg, TX 78624</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Arch%20Ray%20Resort%2C%204160%20E%20US%20Hwy%20290%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Arch Ray Resort in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://archrayresort.com/" target="_blank" rel="noopener">Arch Ray website</a>
+            <a class="btn solid" href="https://archrayresort.orderport.net/reservations/11770/Arch-Ray-Resort/booking" target="_blank" rel="noopener">Reservations</a>
+          </div>
+        </li>
+        <li>
+          <div class="time">1:30 PM – 4:00 PM</div>
+          <h4>Fredericksburg Trade Days</h4>
+          <p>Browse the sprawling market at Sunday Farms. Open 9 AM–4 PM; $5 parking.</p>
+          <div class="addr">355 Sunday Farms Ln, Fredericksburg, TX 78624</div>
+          <div class="links">
+            <a class="pin sm" href="https://www.google.com/maps/search/?api=1&amp;query=Fredericksburg%20Trade%20Days%2C%20355%20Sunday%20Farms%20Ln%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Fredericksburg Trade Days in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+            <a class="btn" href="https://fbgtradedays.com/" target="_blank" rel="noopener">Trade Days website</a>
+          </div>
+        </li>
+        <li>
+          <div class="time">Late Afternoon</div>
+          <h4>Head Home! 🏡</h4>
+          <p>Happy 21st, Cort!</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map-section">
+    <div class="sec-head">
+      <div class="tag">Find Your Way</div>
+      <h2>Weekend Map</h2>
+      <div class="rule"></div>
+      <p>All five stops. Tap a pin for details and Google Maps directions.</p>
+    </div>
+    <div id="map" aria-label="Map of the five weekend locations"></div>
+    <div class="drives">
+      <div class="drive"><b>44 min</b><span>Garrison Brothers → Ranch House</span></div>
+      <div class="drive"><b>29 min</b><span>Ranch House ↔ Luckenbach</span></div>
+      <div class="drive"><b>19 min</b><span>Ranch House → Arch Ray</span></div>
+    </div>
+  </section>
+
+  <!-- VENUES -->
+  <section id="venues">
+    <div class="sec-head">
+      <div class="tag">Where We're Going</div>
+      <h2>The Stops</h2>
+      <div class="rule"></div>
+    </div>
+
+    <article class="venue">
+      <div class="photos">
+        <img src="images/garrison-1.jpg" alt="Garrison Brothers Whiskey Shack porch in Hye, Texas" loading="lazy">
+        <img src="images/garrison-2.jpg" alt="Garrison Brothers Distillery barn and longhorn sculpture" loading="lazy">
+      </div>
+      <div class="vbody">
+        <span class="vnum">STOP 1 · SATURDAY</span>
+        <div class="vhead">
+          <h3>Garrison Brothers Distillery</h3>
+          <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Garrison%20Brothers%20Distillery%2C%201827%20Hye-Albert%20Rd%2C%20Hye%2C%20TX%2078635" target="_blank" rel="noopener" aria-label="Open Garrison Brothers in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+        </div>
+        <p>Saturday: early lunch at the Whiskey Shack at 11:00 AM, then the distillery tour from 12:00–1:30 PM.</p>
+        <div class="addr">1827 Hye-Albert Rd, Hye, TX 78635</div>
+        <div class="links"><a class="btn" href="https://www.garrisonbros.com/" target="_blank" rel="noopener">garrisonbros.com</a></div>
+      </div>
+    </article>
+
+    <article class="venue">
+      <div class="photos">
+        <img src="images/ranch-1.jpg" alt="Ranch House at The Sanctuary exterior" loading="lazy">
+        <img src="images/ranch-2.jpg" alt="Fire pit with red chairs at the Ranch House" loading="lazy">
+      </div>
+      <div class="vbody">
+        <span class="vnum">STOP 2 · SATURDAY – SUNDAY</span>
+        <div class="vhead">
+          <h3>Ranch House at The Sanctuary</h3>
+          <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Ranch%20House%20at%20The%20Sanctuary%2C%20116%20Elizabeth%20Rd%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Ranch House at The Sanctuary in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+        </div>
+        <p>Our home base for the weekend: check-in Saturday at 3:00 PM, steak dinner, goats &amp; longhorns, hot tub, and checkout Sunday at 11:00 AM.</p>
+        <div class="addr">116 Elizabeth Rd, Fredericksburg, TX 78624</div>
+        <div class="links"><a class="btn" href="https://www.airbnb.com/rooms/553596814672781798" target="_blank" rel="noopener">View the Ranch House listing</a></div>
+      </div>
+    </article>
+
+    <article class="venue">
+      <div class="photos">
+        <img src="images/luckenbach-1.jpg" alt="Luckenbach Dancehall exterior" loading="lazy">
+        <img src="images/luckenbach-2.jpg" alt="Luckenbach, Texas dancehall and grounds under the oaks" loading="lazy">
+      </div>
+      <div class="vbody">
+        <span class="vnum">STOP 3 · SATURDAY NIGHT</span>
+        <div class="vhead">
+          <h3>Luckenbach Dancehall</h3>
+          <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Luckenbach%20Dancehall%2C%20412%20Luckenbach%20Town%20Loop%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Luckenbach Dancehall in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+        </div>
+        <p>Wade Bowen Acoustic Concert, Saturday night. Doors 6:00 PM, show 7:00–10:00 PM. All ages.</p>
+        <div class="addr">412 Luckenbach Town Loop, Fredericksburg, TX 78624</div>
+        <div class="links">
+          <a class="btn" href="https://www.luckenbachtexas.com/" target="_blank" rel="noopener">luckenbachtexas.com</a>
+          <a class="btn solid" href="https://tickets.holdmyticket.com/tickets/468515" target="_blank" rel="noopener">Concert tickets</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="venue">
+      <div class="photos">
+        <img src="images/archray-1.jpg" alt="Arch Ray Resort main dining room" loading="lazy">
+        <img src="images/archray-2.jpg" alt="Arch Ray Resort garden room" loading="lazy">
+      </div>
+      <div class="vbody">
+        <span class="vnum">STOP 4 · SUNDAY</span>
+        <div class="vhead">
+          <h3>Arch Ray Resort</h3>
+          <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Arch%20Ray%20Resort%2C%204160%20E%20US%20Hwy%20290%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Arch Ray Resort in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+        </div>
+        <p>Sunday lunch &amp; flights, 11:30 AM–1:30 PM. 1894 Restaurant, winery, brewery &amp; distillery under one roof.</p>
+        <div class="addr">4160 E US Hwy 290, Fredericksburg, TX 78624</div>
+        <div class="links">
+          <a class="btn" href="https://archrayresort.com/" target="_blank" rel="noopener">archrayresort.com</a>
+          <a class="btn solid" href="https://archrayresort.orderport.net/reservations/11770/Arch-Ray-Resort/booking" target="_blank" rel="noopener">Reservations</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="venue">
+      <div class="photos">
+        <img src="images/tradedays-1.jpg" alt="Aerial view of Fredericksburg Trade Days at Sunday Farms" loading="lazy">
+        <img src="images/tradedays-2.jpg" alt="Colorful vendor booths at Fredericksburg Trade Days" loading="lazy">
+      </div>
+      <div class="vbody">
+        <span class="vnum">STOP 5 · SUNDAY</span>
+        <div class="vhead">
+          <h3>Fredericksburg Trade Days</h3>
+          <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Fredericksburg%20Trade%20Days%2C%20355%20Sunday%20Farms%20Ln%2C%20Fredericksburg%2C%20TX%2078624" target="_blank" rel="noopener" aria-label="Open Fredericksburg Trade Days in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+        </div>
+        <p>Sunday afternoon treasure hunt, 1:30–4:00 PM. Open 9 AM–4 PM; $5 parking.</p>
+        <div class="addr">355 Sunday Farms Ln, Fredericksburg, TX 78624</div>
+        <div class="links"><a class="btn" href="https://fbgtradedays.com/" target="_blank" rel="noopener">fbgtradedays.com</a></div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="big">Happy 21st, Cort! 🎉</div>
+  Fredericksburg, Texas · January 16–17, 2027<br>
+  Luckenbach photos via Wikimedia Commons (CC BY 2.0).
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+  var stops = [
+    {n:1, name:"Garrison Brothers Distillery", when:"Saturday · Lunch 11:00 AM · Tour 12:00–1:30 PM", addr:"1827 Hye-Albert Rd, Hye, TX 78635", lat:30.217673, lng:-98.5680213, site:"https://www.garrisonbros.com/", q:"Garrison Brothers Distillery, 1827 Hye-Albert Rd, Hye, TX 78635"},
+    {n:2, name:"Ranch House at The Sanctuary", when:"Saturday 3:00 PM check-in · Sunday 11:00 AM checkout", addr:"116 Elizabeth Rd, Fredericksburg, TX 78624", lat:30.328939, lng:-98.824738, site:"https://www.airbnb.com/rooms/553596814672781798", q:"Ranch House at The Sanctuary, 116 Elizabeth Rd, Fredericksburg, TX 78624"},
+    {n:3, name:"Luckenbach Dancehall", when:"Saturday · Doors 6:00 PM · Wade Bowen 7:00–10:00 PM", addr:"412 Luckenbach Town Loop, Fredericksburg, TX 78624", lat:30.1789843, lng:-98.7561984, site:"https://www.luckenbachtexas.com/", q:"Luckenbach Dancehall, 412 Luckenbach Town Loop, Fredericksburg, TX 78624"},
+    {n:4, name:"Arch Ray Resort", when:"Sunday · Lunch &amp; Flights 11:30 AM–1:30 PM", addr:"4160 E US Hwy 290, Fredericksburg, TX 78624", lat:30.2464457, lng:-98.8465507, site:"https://archrayresort.com/", q:"Arch Ray Resort, 4160 E US Hwy 290, Fredericksburg, TX 78624"},
+    {n:5, name:"Fredericksburg Trade Days", when:"Sunday · 1:30–4:00 PM", addr:"355 Sunday Farms Ln, Fredericksburg, TX 78624", lat:30.219155912355, lng:-98.761445680544, site:"https://fbgtradedays.com/", q:"Fredericksburg Trade Days, 355 Sunday Farms Ln, Fredericksburg, TX 78624"}
+  ];
+  var map = L.map('map', {scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  var narrow = window.innerWidth < 520;
+  var bounds = [];
+  stops.forEach(function(s){
+    var icon = L.divIcon({className:'', html:'<div class="num-pin"><span>'+s.n+'</span></div>', iconSize:[34,34], iconAnchor:[17,34], popupAnchor:[0,-32]});
+    var g = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.q);
+    var html = '<strong>'+s.n+'. '+s.name+'</strong><br>'+s.when+'<br>'+s.addr+'<br><a href="'+s.site+'" target="_blank" rel="noopener">Website</a><br><a class="gmaps" href="'+g+'" target="_blank" rel="noopener">Open in Google Maps</a>';
+    L.marker([s.lat, s.lng], {icon:icon, title:s.name}).addTo(map).bindPopup(html, {maxWidth: narrow ? 230 : 300, autoPanPadding: [16, 16]});
+    bounds.push([s.lat, s.lng]);
+  });
+  map.fitBounds(bounds, {padding:[40,40]});
+})();
+</script>
+</body>
+</html>
